@@ -52,7 +52,7 @@ async function one(number) {
   const body = el("div", { className: "prose" });
   body.innerHTML = d.body_html ?? ""; // GitHub has already cleaned this HTML
   page.replaceChildren(back, el("h1", {}, d.title), by(d), body,
-    el("p", { className: "soft" }, "Want this? Press 👍 below, each one is a star. To add a picture, ", el("a", { href: d.html_url }, "write on GitHub"), "."),
+    el("p", { className: "soft" }, "Want this? Press 👍 below, each one is a star."),
     el("div", { className: "giscus" }));
   const s = el("script", { src: "https://giscus.app/client.js", async: true, crossOrigin: "anonymous" });
   const set = { repo, repoId: "R_kgDOWk2KZQ", mapping: "number", term: number, reactionsEnabled: "1", emitMetadata: "0", inputPosition: "top", theme: "noborder_gray", lang: "en" };
