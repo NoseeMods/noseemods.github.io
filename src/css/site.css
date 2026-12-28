@@ -170,7 +170,7 @@ dd{margin:0;font-weight:500;text-align:right}
 .ideas li.soft{padding:26px}
 .ideas li>a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 26px;text-decoration:none;transition:background .2s}
 .ideas li>a:hover{background:#2a2d31}
-.ideas h2{font-size:20px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ideas h2,.ideas h3{font-size:20px;letter-spacing:-.01em;overflow-wrap:anywhere}
 .stars{display:grid;justify-items:center;min-width:54px;padding:8px;border-radius:12px;background:#ffffff12;font-weight:600;line-height:1.2}
 .stars i{color:var(--mid);font-style:normal;font-size:20px}
 .by{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:4px;color:var(--soft)}

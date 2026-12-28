@@ -38,6 +38,13 @@ layout: base.njk
   {% endfor %}
 </section>
 
+<section class="wrap sec" id="ideas" data-repo="NoseeMods/noseemods.github.io" data-limit="4">
+  <div class="head"><h2>Ideas</h2><a href="/ideas/">All ideas</a></div>
+  <div class="bar"><p class="soft">Suggest a mod or a feature, talk about it, and give a star to the ideas you want.</p><a class="btn" href="https://github.com/NoseeMods/noseemods.github.io/discussions/new?category=ideas">New idea</a></div>
+  <ol class="ideas" aria-live="polite"><li class="soft">Loading the ideas…</li></ol>
+</section>
+<script src="/js/ideas.js" defer></script>
+
 <section class="wrap sec">
   <div class="head"><h2>Blog</h2><a href="/blog/">All posts</a></div>
   {% set list = collections.posts | newest(3) %}

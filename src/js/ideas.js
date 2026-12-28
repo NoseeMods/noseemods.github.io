@@ -1,6 +1,8 @@
 // The ideas are GitHub Discussions of the site's repo, read live. /ideas/ is the list, /ideas/?n=12 is one idea.
+// The home page shows only the first few (data-limit).
 const box = document.getElementById("ideas");
 const repo = box.dataset.repo;
+const limit = Number(box.dataset.limit) || Infinity;
 const github = "https://github.com/" + repo + "/discussions";
 
 async function read(path) {
@@ -22,7 +24,7 @@ const by = (d) => el("p", { className: "by" }, el("b", {}, d.user?.login ?? "Del
 const failed = () => ["The ideas cannot be loaded right now. ", el("a", { href: github + "/categories/ideas" }, "See them on GitHub")];
 
 const n = new URLSearchParams(location.search).get("n");
-if (/^\d+$/.test(n ?? "")) one(n); else all();
+if (limit === Infinity && /^\d+$/.test(n ?? "")) one(n); else all();
 
 async function all() {
   const ol = box.querySelector(".ideas");
@@ -30,9 +32,9 @@ async function all() {
   let list;
   const draw = (order) => {
     list.sort((a, b) => (order === "stars" && stars(b) - stars(a)) || b.number - a.number);
-    ol.replaceChildren(...(list.length ? list.map((d) => el("li", {}, el("a", { href: "/ideas/?n=" + d.number },
+    ol.replaceChildren(...(list.length ? list.slice(0, limit).map((d) => el("li", {}, el("a", { href: "/ideas/?n=" + d.number },
       el("span", { className: "stars", title: many(stars(d), "star") }, el("i", { ariaHidden: "true" }, "★"), String(stars(d))),
-      el("div", {}, el("h2", {}, d.title), by(d)),
+      el("div", {}, el(limit === Infinity ? "h2" : "h3", {}, d.title), by(d)),
       el("span", { className: "soft" }, many(d.comments, "comment")))))
       : [el("li", { className: "soft" }, "No ideas yet. Yours can be the first.")]));
   };
