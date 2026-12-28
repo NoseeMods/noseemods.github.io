@@ -46,6 +46,12 @@ layout: base.njk
 
 <section class="wrap sec two"><h2>What it does</h2><div class="prose">{{ content | safe }}</div></section>
 
+<section class="wrap sec two" id="comments">
+  <div class="stick"><h2>Comments</h2><p class="soft">Questions, ideas, problems: write them here. You sign in with your GitHub account.</p><p class="soft">To add a picture, write on <a href="https://github.com/NoseeMods/noseemods.github.io/discussions/categories/announcements">GitHub</a> and paste it there.</p></div>
+  <div class="giscus"></div>
+</section>
+<script src="https://giscus.app/client.js" data-repo="NoseeMods/noseemods.github.io" data-repo-id="R_kgDOWk2KZQ" data-category="Announcements" data-category-id="DIC_kwDOWk2KZc4DOk3l" data-mapping="specific" data-term="{{ title }}" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="noborder_gray" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+
 <section class="wrap sec two" id="changes">
   <div class="stick"><h2>Changes</h2>
     <div class="chips" role="group" aria-label="Show"><button aria-pressed="true" data-kind="">All</button><button aria-pressed="false" data-kind="new">New</button><button aria-pressed="false" data-kind="changed">Changed</button><button aria-pressed="false" data-kind="fixed">Fixed</button></div>
@@ -58,9 +64,3 @@ layout: base.njk
   </ol>
 </section>
 {% if repo %}<p class="wrap older"><a href="https://github.com/NoseeMods/{{ repo }}/releases">Older versions on GitHub</a><a href="https://github.com/NoseeMods/{{ repo }}/issues">Report a problem</a></p>{% endif %}
-
-<section class="wrap sec two" id="comments">
-  <div class="stick"><h2>Comments</h2><p class="soft">Questions, ideas, problems: write them here. You sign in with your GitHub account.</p><p class="soft">To add a picture, write on <a href="https://github.com/NoseeMods/noseemods.github.io/discussions/categories/announcements">GitHub</a> and paste it there.</p></div>
-  <div class="giscus"></div>
-</section>
-<script src="https://giscus.app/client.js" data-repo="NoseeMods/noseemods.github.io" data-repo-id="R_kgDOWk2KZQ" data-category="Announcements" data-category-id="DIC_kwDOWk2KZc4DOk3l" data-mapping="specific" data-term="{{ title }}" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="noborder_gray" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
