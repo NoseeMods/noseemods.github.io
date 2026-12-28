@@ -1,0 +1,3 @@
+<ol class="track" aria-label="Status">
+{% for s in stages %}<li class="{{ 'done' if loop.index0 < at }}{{ 'now' if loop.index0 == at }}"{% if loop.index0 == at %} aria-current="step"{% endif %}>{{ s }}</li>{% endfor %}
+</ol>

@@ -1,0 +1,60 @@
+---
+layout: base.njk
+---
+<div class="glow" aria-hidden="true"><img class="on" src="/img/glow-{{ key }}.webp" alt=""></div>
+<section class="wrap mod">
+  <div class="gallery">
+    <div class="view" style="view-transition-name:mod-{{ key }}" tabindex="0" role="group" aria-label="Pictures of {{ title }}">
+      <figure>{% if cover %}<img src="/img/{{ cover }}" alt="{{ coverAlt }}">{% else %}{% include "bmx.svg" %}{% endif %}</figure>
+      {% if video %}<figure><iframe src="https://www.youtube-nocookie.com/embed/{{ video }}" title="{{ title }} video" loading="lazy" allowfullscreen></iframe></figure>{% endif %}
+      {% for g in gallery %}<figure><img src="/img/{{ g.file }}" alt="{{ g.alt }}" loading="lazy"></figure>{% endfor %}
+    </div>
+    {% if gallery %}
+    <p class="cap"><span id="cap">{{ coverAlt }}</span><span class="arrows"><button data-step="-1" aria-label="Previous picture">&larr;</button><button data-step="1" aria-label="Next picture">&rarr;</button></span></p>
+    <div class="thumbs">
+      <button class="on" aria-label="{{ coverAlt }}"><img src="/img/{{ cover }}" alt=""></button>
+      {% if video %}<button class="play" aria-label="Video"><img src="/img/{{ cover }}" alt=""></button>{% endif %}
+      {% for g in gallery %}<button aria-label="{{ g.alt }}"><img src="/img/{{ g.file }}" alt="" loading="lazy"></button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <div class="side">
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ summary }}</p>
+    {% if repo %}
+    <div class="acts"><a class="btn" href="https://github.com/NoseeMods/{{ repo }}/releases/latest">Download <span id="version" data-repo="{{ repo }}">{{ version }}</span></a><a class="btn ghost" href="https://github.com/NoseeMods/{{ repo }}#readme">Install guide</a></div>
+    <dl><div><dt>Game</dt><dd>GTA VI 1.0.2.1</dd></div><div><dt>Mod loader</dt><dd><a href="https://github.com/letilav0/VISE/releases/latest">VISE</a> or <a href="https://github.com/0x000NULL/vicehook/releases/latest">ViceHook</a></dd></div><div><dt>Price</dt><dd>Free</dd></div></dl>
+    <p class="hint">Take the zip that has the name of your mod loader in it.</p>
+    {% else %}
+    {% set at = stage %}{% include "steps.njk" %}
+    <dl><div><dt>Test version</dt><dd>{{ log[0].v }}</dd></div><div><dt>Last change</dt><dd>{{ log[0].date | day }}</dd></div><div><dt>Release date</dt><dd>Not set</dd></div></dl>
+    <a class="btn ghost" href="#changes">See all changes</a>
+    {% endif %}
+  </div>
+</section>
+
+{% if works %}
+<section class="wrap sec">
+  <div class="head"><h2>Where it stands</h2></div>
+  <div class="board">
+    <div class="rise ok"><h3>Works in the game</h3><ul>{% for x in works %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="rise mid"><h3>Being tested</h3><ul>{% for x in testing %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="rise"><h3>Up next</h3><ul>{% for x in next %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap sec two"><h2>What it does</h2><div class="prose">{{ content | safe }}</div></section>
+
+<section class="wrap sec two" id="changes">
+  <div class="stick"><h2>Changes</h2>
+    <div class="chips" role="group" aria-label="Show"><button aria-pressed="true" data-kind="">All</button><button aria-pressed="false" data-kind="new">New</button><button aria-pressed="false" data-kind="changed">Changed</button><button aria-pressed="false" data-kind="fixed">Fixed</button></div>
+  </div>
+  <ol class="log">
+  {% for r in log %}
+    <li class="rel"><h3>{{ r.v }} <time datetime="{{ r.date | iso }}">{{ r.date | day }}</time>{% if r.untried %} <em>Not tried in the game yet</em>{% endif %}</h3>
+      <ul>{% for i in r.items %}<li data-kind="{{ i[0] }}"><b class="{{ i[0] }}">{{ i[0] | capitalize }}</b><span>{{ i[1] }}{% if i[2] %} <em>Not tried in the game yet</em>{% endif %}</span></li>{% endfor %}</ul></li>
+  {% endfor %}
+  </ol>
+</section>
+{% if repo %}<p class="wrap older"><a href="https://github.com/NoseeMods/{{ repo }}/releases">Older versions on GitHub</a><a href="https://github.com/NoseeMods/{{ repo }}/issues">Report a problem</a></p>{% endif %}

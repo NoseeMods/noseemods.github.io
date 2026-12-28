@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Blog
+summary: New versions, and looks at the mods in progress.
+permalink: /blog/
+---
+<section class="wrap blog">
+  <h1>Blog</h1>
+  <p class="lead">{{ summary }}</p>
+  {% set list = collections.posts %}
+  {% include "postlist.njk" %}
+</section>

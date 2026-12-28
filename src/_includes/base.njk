@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{% if title %}{{ title }} | {% endif %}Nosee mods</title>
+{% set about = summary or "Mods for GTA VI by Nosee: downloads, mods in progress and every change." %}
+<meta name="description" content="{{ about }}">
+<meta property="og:title" content="{{ title or 'Nosee mods' }}">
+<meta property="og:description" content="{{ about }}">
+<meta property="og:image" content="https://noseemods.github.io/img/{{ cover or 'flash-cover.webp' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" href="/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="logo" href="/"><img src="/img/logo.webp" alt="Nosee mods, home" width="520" height="217"></a>
+  <nav aria-label="Main">
+    <a href="/"{% if page.url == "/" or repo %} aria-current="true"{% endif %}>Mods</a>
+    <a href="/#progress"{% if stage %} aria-current="true"{% endif %}>In progress</a>
+    <a href="/blog/"{% if "/blog/" in page.url %} aria-current="true"{% endif %}>Blog</a>
+    <a class="gh" href="https://github.com/NoseeMods">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer><div class="wrap">
+  <p>Single player only. Not made or supported by Rockstar Games.</p>
+  <p><a href="https://github.com/NoseeMods">GitHub</a><a href="https://libertycity.net/files/gta-6/251335-nosee-ink-tattoo-studios-with-2393.html">LibertyCity</a><a href="https://gta6-mods.fr/en/nosee-ink-tattoo-studios-2393-tattoos/">gta6-mods.fr</a></p>
+</div></footer>
+</body>
+</html>

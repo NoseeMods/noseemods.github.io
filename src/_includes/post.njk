@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<article class="wrap prose post">
+  <time datetime="{{ date | iso }}">{{ date | day }}</time>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ summary }}</p>
+  <img src="/img/{{ cover }}" alt="{{ coverAlt }}">
+  {{ content | safe }}
+  {% if mod %}<p class="acts"><a class="btn" href="/mods/{{ mod }}/">Go to the mod</a><a class="btn ghost" href="/blog/">All posts</a></p>{% endif %}
+</article>

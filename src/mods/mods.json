@@ -1,0 +1,1 @@
+{"layout":"mod.njk","permalink":"/mods/{{ page.fileSlug }}/"}

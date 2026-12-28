@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a BMX on a ramp in front of a low sun">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2d9a"/><stop offset=".6" stop-color="#d868bd"/><stop offset="1" stop-color="#f59a7c"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff8fa8"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/><circle cx="1060" cy="470" r="290" fill="url(#sun)"/>
+<path fill="#a94fae" d="M0 690V560h90v-70h80v90h70V450h100v130h80v-60h90v80h110V480h70v120h120v-40h90v50h560v-90h80v-60h70v110h90v100z"/>
+<path fill="#4a2183" d="M0 680h1600v220H0z"/><path fill="#2a1350" d="M560 900c330-10 620-70 1040-270v270z"/><path fill="none" stroke="#f3a5e2" stroke-width="7" d="M560 900c330-10 620-70 1040-270"/>
+<g transform="rotate(-19 1070 600) translate(0 -8)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#1b0c33" stroke-width="22"><circle cx="880" cy="640" r="122"/><circle cx="1290" cy="640" r="122"/></g>
+<g stroke="#e9dcff" stroke-width="3"><circle cx="880" cy="640" r="106"/><circle cx="1290" cy="640" r="106"/><path class="spokes" d="M880 534v212M774 640h212M805 565l150 150M955 565L805 715"/><path class="spokes" d="M1290 534v212M1184 640h212M1215 565l150 150M1365 565l-150 150"/></g>
+<path stroke="#fff" stroke-width="19" d="M880 640l180 6 170-172-212 18-138 148M1060 646l-48-190"/>
+<path stroke="#1b0c33" stroke-width="17" d="M1290 640l-56-160-24-70-10-86-46-14"/><path stroke="#1b0c33" stroke-width="26" d="M962 440l92-14"/>
+<circle cx="1060" cy="646" r="34" stroke="#9ff0c8" stroke-width="11"/><path stroke="#1b0c33" stroke-width="13" d="M1012 690l96-88M988 690h46M1086 602h46"/></g></svg>

@@ -1,0 +1,45 @@
+---
+layout: base.njk
+---
+{% set ready = collections.mods | out %}
+{% set making = collections.mods | making %}
+<div class="glow" aria-hidden="true">{% for m in ready %}<img src="/img/glow-{{ m.data.key }}.webp" alt=""{% if loop.first %} class="on"{% endif %}>{% endfor %}</div>
+
+<section class="wrap show">
+  <div class="intro"><h1>Mods for GTA VI</h1><a href="#progress">{{ making.length }} more in progress</a></div>
+  <div class="cards" id="cards">
+  {% for m in ready %}
+    <article class="card">
+      <a class="pic" href="{{ m.url }}" tabindex="-1" aria-hidden="true" style="view-transition-name:mod-{{ m.data.key }}"><img src="/img/{{ m.data.cover }}" alt="" style="object-position:{{ m.data.focus or '50%' }} 50%"></a>
+      <div class="txt">
+        <h2><a href="{{ m.url }}">{{ m.data.title }}</a> <small>{{ m.data.version }}</small></h2>
+        <p>{{ m.data.summary }}</p>
+        <div class="acts"><a class="btn" href="https://github.com/NoseeMods/{{ m.data.repo }}/releases/latest" aria-label="Download {{ m.data.title }}">Download</a><a class="btn ghost" href="{{ m.url }}" aria-label="More about {{ m.data.title }}">More</a></div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="wrap sec" id="progress">
+  <div class="head"><h2>In progress</h2><p>Look inside: pictures, what works, and every change so far.</p></div>
+  {% for m in making %}
+  {% set last = m.data.log[0] %}
+  <a class="work rise" href="{{ m.url }}">
+    <div class="pic" style="view-transition-name:mod-{{ m.data.key }}">{% if m.data.cover %}<img src="/img/{{ m.data.cover }}" alt="{{ m.data.coverAlt }}" loading="lazy">{% else %}{% include "bmx.svg" %}{% endif %}</div>
+    <div class="txt">
+      <h3>{{ m.data.title }}</h3>
+      <p>{{ m.data.summary }}</p>
+      {% set at = m.data.stage %}{% include "steps.njk" %}
+      <p class="last"><b>{{ last.v }}</b> {{ last.items[0][1] }}</p>
+      <span class="more">See the progress</span>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+
+<section class="wrap sec">
+  <div class="head"><h2>Blog</h2><a href="/blog/">All posts</a></div>
+  {% set list = collections.posts | newest(3) %}
+  {% include "postlist.njk" %}
+</section>
