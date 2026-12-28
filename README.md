@@ -63,6 +63,14 @@ Yazı buraya. Resim: ![Açıklama](/img/resim.webp)
 
 `mod`, `src/mods/` içindeki dosyanın adıdır (`.md` olmadan). Modla ilgisi yoksa satırı sil.
 
+## Yorumlar
+
+Mod sayfalarındaki yorumlar [giscus](https://giscus.app) ile bu reponun Discussions bölümünde durur. Her modun tartışması ilk yorumda kendiliğinden açılır. Yorum silmek, gizlemek ya da birini engellemek Discussions sayfasından yapılır. Tartışma modun `title` alanına bağlıdır: başlık değişirse yorumlar sayfada görünmez olur.
+
+## Öneriler
+
+`/ideas/` sayfası Discussions'taki **Ideas** kategorisini canlı okur, yeni başlık için yayın gerekmez. Yıldız sayısı başlığa verilen 👍 sayısıdır.
+
 ## Yayın
 
 `main` dalına gönderilen her değişiklik `.github/workflows/pages.yml` ile yayınlanır. Repoda bir kez ayarlanır: Settings > Pages > Source: GitHub Actions.

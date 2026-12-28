@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Ideas
+summary: What should come next? Suggest a mod or a feature, and give a star to the ideas you want.
+permalink: /ideas/
+---
+<section class="wrap blog" id="ideas" data-repo="NoseeMods/noseemods.github.io">
+  <div class="list">
+    <h1>Ideas</h1>
+    <p class="lead">{{ summary }}</p>
+    <div class="bar">
+      <div class="chips" role="group" aria-label="Order"><button aria-pressed="true" data-by="stars">Most stars</button><button aria-pressed="false" data-by="new">Newest</button></div>
+      <a class="btn" href="https://github.com/NoseeMods/noseemods.github.io/discussions/new?category=ideas">New idea</a>
+    </div>
+    <ol class="ideas" aria-live="polite"><li class="soft">Loading the ideas…</li></ol>
+    <p class="soft hint">You need a GitHub account to write or give a star.</p>
+  </div>
+  <article class="idea" hidden></article>
+</section>
+<script src="/js/ideas.js" defer></script>
