@@ -6,7 +6,7 @@ const limit = Number(box.dataset.limit) || Infinity;
 const github = "https://github.com/" + repo + "/discussions";
 
 async function read(path) {
-  const r = await fetch("https://api.github.com/repos/" + repo + "/discussions" + path, { headers: { Accept: "application/vnd.github.full+json" } });
+  const r = await fetch("https://api.github.com/repos/" + repo + "/discussions" + path, { cache: "no-cache", headers: { Accept: "application/vnd.github.full+json" } });
   if (!r.ok) throw new Error(r.status);
   return r.json();
 }
@@ -25,6 +25,9 @@ const failed = () => ["The ideas cannot be loaded right now. ", el("a", { href: 
 
 const n = new URLSearchParams(location.search).get("n");
 if (limit === Infinity && /^\d+$/.test(n ?? "")) one(n); else all();
+
+// Coming back from GitHub with the back button shows a kept page: read the ideas again.
+addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
 
 async function all() {
   const ol = box.querySelector(".ideas");
