@@ -40,6 +40,31 @@ if (view && thumbs.length) {
   });
 }
 
+// Mod in progress: a picture of the gallery, large.
+const big = document.querySelector(".big");
+if (big) {
+  const pics = [...document.querySelectorAll(".grid img")];
+  let at = 0;
+  const show = (i) => {
+    at = (i + pics.length) % pics.length;
+    const img = big.querySelector("img");
+    img.src = pics[at].src;
+    img.alt = pics[at].alt;
+    big.querySelector(".cap span").textContent = pics[at].alt;
+  };
+  pics.forEach((p, i) => p.parentElement.addEventListener("click", () => { show(i); big.showModal(); }));
+  big.addEventListener("click", (e) => {
+    const turn = e.target.closest("[data-turn]");
+    if (turn) show(at + Number(turn.dataset.turn));
+    else if (e.target === big || e.target.closest("[data-close]")) big.close();
+  });
+  big.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); show(at + step); }
+  });
+  big.addEventListener("close", () => pics[at].parentElement.focus());
+}
+
 // Mod page: show only one kind of change.
 const chips = [...document.querySelectorAll(".chips button")];
 chips.forEach((c) => c.addEventListener("click", () => {

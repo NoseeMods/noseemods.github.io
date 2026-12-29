@@ -7,12 +7,6 @@ cover: graffiti-cover.webp
 coverAlt: Jason in front of a wall with the graffiti "Bro needs a spray"
 stage: 2
 gallery:
-  - { file: graffiti-crew-paint.webp, alt: A member of Static halfway through a piece }
-  - { file: graffiti-crew-cuervo.webp, alt: Los Cuervos in front of their piece }
-  - { file: graffiti-crew-palmas.webp, alt: Las Palmas in front of their piece }
-  - { file: graffiti-crew-static.webp, alt: Static in front of their piece }
-  - { file: graffiti-crew-nosee.webp, alt: Your own crew in front of its piece }
-  - { file: graffiti-gang-zones.webp, alt: "The map with the gang zones on, your crew in pink" }
   - { file: graffiti-car.webp, alt: A design across the side of a white SUV }
   - { file: graffiti-trace-start.webp, alt: "The start: a faint outline and the line to follow" }
   - { file: graffiti-trace.webp, alt: Follow the line with the can and the design appears }

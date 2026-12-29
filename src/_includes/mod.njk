@@ -1,8 +1,19 @@
 ---
 layout: base.njk
 ---
+{% set devlog = collections.posts | forMod(page.fileSlug) %}
+{% if not repo %}{% set news = devlog[0] %}{% endif %}
 <div class="glow" aria-hidden="true"><img class="on" src="/img/glow-{{ key }}.webp" alt=""></div>
 <section class="wrap mod">
+  {% if news %}
+  <a class="latest" href="#devlog">
+    <span class="pic" style="view-transition-name:mod-{{ key }}"><img src="/img/{{ news.data.cover }}" alt="{{ news.data.coverAlt }}"></span>
+    <span class="now"><b>Latest update</b> <time datetime="{{ news.date | iso }}">{{ news.date | day }}</time></span>
+    <strong>{{ news.data.title }}</strong>
+    <span class="soft">{{ news.data.summary }}</span>
+    <span class="more">Read the update</span>
+  </a>
+  {% else %}
   <div class="gallery">
     <div class="view" style="view-transition-name:mod-{{ key }}" tabindex="0" role="group" aria-label="Pictures of {{ title }}">
       <figure>{% if cover %}<img src="/img/{{ cover }}" alt="{{ coverAlt }}">{% else %}{% include "bmx.svg" %}{% endif %}</figure>
@@ -18,6 +29,7 @@ layout: base.njk
     </div>
     {% endif %}
   </div>
+  {% endif %}
   <div class="side">
     <h1>{{ title }}</h1>
     <p class="lead">{{ summary }}</p>
@@ -28,10 +40,27 @@ layout: base.njk
     {% else %}
     {% set at = stage %}{% include "steps.njk" %}
     <dl><div><dt>Test version</dt><dd>{{ log[0].v }}</dd></div><div><dt>Last change</dt><dd>{{ log[0].date | day }}</dd></div><div><dt>Release date</dt><dd>Not set</dd></div></dl>
-    <a class="btn ghost" href="#changes">See all changes</a>
+    <div class="acts">{% if news %}<a class="btn ghost" href="#gallery">All pictures</a>{% endif %}<a class="btn ghost" href="#changes">See all changes</a></div>
     {% endif %}
   </div>
 </section>
+
+{% if news %}
+<section class="wrap sec two" id="devlog">
+  <div class="stick"><h2>Devlog</h2><p class="soft">News from the work on this mod, the newest first.</p></div>
+  <div class="devlog">
+  {% for p in devlog %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary><time datetime="{{ p.date | iso }}">{{ p.date | day }}</time><h3>{{ p.data.title }}</h3></summary>
+      <div class="prose">
+        {% if not loop.first %}<img src="/img/{{ p.data.cover }}" alt="{{ p.data.coverAlt }}" loading="lazy">{% endif %}
+        {{ p.content | safe }}
+      </div>
+    </details>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 {% if works %}
 <section class="wrap sec">
@@ -45,6 +74,18 @@ layout: base.njk
 {% endif %}
 
 <section class="wrap sec two"><h2>What it does</h2><div class="prose">{{ content | safe }}</div></section>
+
+{% if news %}
+{% set pics = {cover: cover, coverAlt: coverAlt, gallery: gallery} | pictures(devlog) %}
+<section class="wrap sec" id="gallery">
+  <div class="head"><h2>Gallery</h2><p>{{ pics.length }} pictures, the newest first.</p></div>
+  <div class="grid">{% for g in pics %}<button><img src="/img/{{ g.file }}" alt="{{ g.alt }}" loading="lazy"></button>{% endfor %}</div>
+  <dialog class="big" aria-label="Picture">
+    <img alt="">
+    <p class="cap"><span></span><span class="arrows"><button data-turn="-1" aria-label="Previous picture">&larr;</button><button data-turn="1" aria-label="Next picture">&rarr;</button><button data-close aria-label="Close">&times;</button></span></p>
+  </dialog>
+</section>
+{% endif %}
 
 <section class="wrap sec two" id="comments">
   <div class="stick"><h2>Comments</h2><p class="soft">Questions, ideas, problems: write them here. You sign in with your GitHub account.</p></div>

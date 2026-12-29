@@ -119,6 +119,39 @@ dt{color:#c0c4ca}
 dd{margin:0;font-weight:500;text-align:right}
 .hint{color:#c0c4ca;font-size:16px}
 
+/* Mods in progress: the latest update on top, the devlog, the gallery */
+.latest{display:block;text-decoration:none}
+.latest>span,.latest>strong{display:block}
+.latest .pic{aspect-ratio:16/9;border-radius:20px}
+.latest:hover .pic>*{transform:scale(1.02)}
+.latest .now{margin-top:20px}
+.latest .now b{display:inline-block;margin-right:8px;padding:2px 12px;border-radius:99px;background:var(--new);color:#10261b;font-size:15px;font-weight:600}
+.latest strong{margin:10px 0 6px;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.latest .more{margin-top:12px}
+.latest:hover .more::after{transform:translateX(6px)}
+#devlog .soft{margin-top:10px}
+.devlog details{border-bottom:1px solid var(--line)}
+.devlog details:last-child{border:0}
+.devlog summary{position:relative;display:block;padding:20px 44px 20px 0;cursor:pointer;list-style:none}
+.devlog summary::-webkit-details-marker{display:none}
+.devlog details:first-child summary{padding-top:0}
+.devlog summary h3{font-size:24px}
+.devlog summary::after{content:"";position:absolute;right:8px;bottom:32px;width:10px;height:10px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.devlog [open] summary::after{transform:rotate(-135deg)}
+.devlog summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.devlog .prose{padding-bottom:34px}
+.devlog .prose h2{font-size:20px}
+.devlog .prose img{width:100%;margin-bottom:18px;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,300px),1fr));gap:12px}
+.grid button{padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card)}
+.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s var(--ease)}
+.grid button:hover img{transform:scale(1.04)}
+.big{width:min(1500px,96vw,150vh);max-width:none;max-height:96vh;padding:0;border:0;background:none;color:var(--ink)}
+.big::backdrop{background:#0c0d0eeb}
+.big[open]{animation:up .35s var(--ease)}
+.big img{width:100%;max-height:82vh;object-fit:contain}
+.big .cap{color:#d2d5d9}
+
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .board>div{padding:28px;background:var(--card);border-radius:20px}
 .board h3::before{content:"";display:inline-block;width:11px;height:11px;margin-right:11px;border-radius:50%;background:#7c8189}

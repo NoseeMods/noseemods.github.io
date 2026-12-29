@@ -16,6 +16,19 @@ export default function (config) {
   config.addFilter("newest", (list, n) => list.slice(0, n));
   config.addFilter("forMod", (posts, slug) => posts.filter((p) => p.data.mod === slug));
 
+  // Every picture of a mod: those of its devlog posts, newest first, then its own.
+  config.addFilter("pictures", (mod, posts) => {
+    const all = new Map();
+    const add = (file, alt) => { if (file && !all.has(file)) all.set(file, { file, alt: alt || "" }); };
+    for (const p of posts) {
+      add(p.data.cover, p.data.coverAlt);
+      for (const [, alt, file] of p.rawInput.matchAll(/!\[([^\]]*)\]\(\/img\/([^)\s]+)\)/g)) add(file, alt);
+    }
+    add(mod.cover, mod.coverAlt);
+    for (const g of mod.gallery || []) add(g.file, g.alt);
+    return [...all.values()];
+  });
+
   return {
     dir: { input: "src", output: "_site" },
     markdownTemplateEngine: "njk",

@@ -31,7 +31,8 @@ layout: base.njk
       <h3>{{ m.data.title }}</h3>
       <p>{{ m.data.summary }}</p>
       {% set at = m.data.stage %}{% include "steps.njk" %}
-      <p class="last"><b>{{ last.v }}</b> {{ last.items[0][1] }}</p>
+      {% set news = (collections.posts | forMod(m.fileSlug))[0] %}
+      <p class="last">{% if news %}<b>{{ news.date | day }}</b> {{ news.data.title }}{% else %}<b>{{ last.v }}</b> {{ last.items[0][1] }}{% endif %}</p>
       <span class="more">See the progress</span>
     </div>
   </a>

@@ -34,7 +34,18 @@ Mods in progress also have:
 
 - `stage`: 0 Idea, 1 Building, 2 Testing, 3 Release
 - `works`, `testing`, `next`: the three lists under "Where it stands"
-- `gallery`: the pictures. The files go in `src/img/`.
+- `gallery`: general pictures of the mod. The files go in `src/img/`. Pictures of news belong in a post, see below.
+
+## Share news about a mod in progress
+
+Write a blog post (see below) with `mod:` set to that mod. It shows up in four places by itself:
+
+- as "Latest update" at the top of the mod's page
+- in the mod's Devlog, open, with the older posts folded below it
+- its pictures at the start of the mod's Gallery
+- in the blog and on the home page
+
+So pictures of something new go in the post, not in `gallery:`. For two posts on one day, add a time: `date: 2026-12-29 18:00:00`.
 
 ## Add a mod
 
