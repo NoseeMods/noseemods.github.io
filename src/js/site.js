@@ -40,29 +40,71 @@ if (view && thumbs.length) {
   });
 }
 
-// Mod in progress: a picture of the gallery, large.
-const big = document.querySelector(".big");
-if (big) {
-  const pics = [...document.querySelectorAll(".grid img")];
+// Mod in progress: the gallery is one panel. The grid shows all pictures, the chosen one
+// grows to fill the panel, and from there you swipe or use the arrows.
+const album = document.querySelector(".album");
+if (album) {
+  const grid = album.querySelector(".grid");
+  const slides = album.querySelector(".slides");
+  const small = [...grid.querySelectorAll("img")];
+  const large = [...slides.querySelectorAll("img")];
+  const text = album.querySelector(".cap p");
+  const hint = text.textContent;
   let at = 0;
-  const show = (i) => {
-    at = (i + pics.length) % pics.length;
-    const img = big.querySelector("img");
-    img.src = pics[at].src;
-    img.alt = pics[at].alt;
-    big.querySelector(".cap span").textContent = pics[at].alt;
+  const label = (i) => { at = i; text.textContent = i + 1 + " / " + small.length + "  " + small[i].alt; };
+  const set = (one) => {
+    album.classList.toggle("one", one);
+    grid.inert = one;
+    slides.inert = !one;
+    album.querySelector(".arrows").hidden = !one;
   };
-  pics.forEach((p, i) => p.parentElement.addEventListener("click", () => { show(i); big.showModal(); }));
-  big.addEventListener("click", (e) => {
-    const turn = e.target.closest("[data-turn]");
-    if (turn) show(at + Number(turn.dataset.turn));
-    else if (e.target === big || e.target.closest("[data-close]")) big.close();
+  // The picture itself grows out of the grid and shrinks back to its place.
+  const morph = async (from, to, change) => {
+    if (!document.startViewTransition || calm) return change();
+    from.style.viewTransitionName = "picked";
+    const move = document.startViewTransition(async () => {
+      from.style.viewTransitionName = "";
+      change();
+      to.style.viewTransitionName = "picked";
+      await to.decode().catch(() => {});
+    });
+    await move.finished.catch(() => {});
+    to.style.viewTransitionName = "";
+    album.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  const open = (i) => morph(small[i], large[i], () => {
+    set(true);
+    large[i].loading = "eager";
+    slides.scrollTo({ left: i * slides.clientWidth, behavior: "instant" });
+    label(i);
+    slides.focus({ preventScroll: true });
   });
-  big.addEventListener("keydown", (e) => {
+  const close = () => morph(large[at], small[at], () => {
+    set(false);
+    const b = small[at].parentElement;
+    grid.scrollTop = b.offsetTop - (grid.clientHeight - b.offsetHeight) / 2;
+    text.textContent = hint;
+    b.focus({ preventScroll: true });
+  });
+  const turn = (step) => {
+    const to = (at + step + small.length) % small.length;
+    slides.scrollTo({ left: to * slides.clientWidth, behavior: calm || Math.abs(to - at) > 1 ? "instant" : "smooth" });
+    label(to);
+  };
+  small.forEach((p, i) => p.parentElement.addEventListener("click", () => open(i)));
+  let still;
+  slides.addEventListener("scroll", () => {
+    clearTimeout(still);
+    still = setTimeout(() => { if (album.classList.contains("one")) label(Math.round(slides.scrollLeft / slides.clientWidth)); }, 90);
+  });
+  album.querySelectorAll("[data-turn]").forEach((b) => b.addEventListener("click", () => turn(Number(b.dataset.turn))));
+  album.querySelector(".all").addEventListener("click", close);
+  album.addEventListener("keydown", (e) => {
+    if (!album.classList.contains("one")) return;
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (step) { e.preventDefault(); show(at + step); }
+    if (step) { e.preventDefault(); turn(step); }
+    if (e.key === "Escape") close();
   });
-  big.addEventListener("close", () => pics[at].parentElement.focus());
 }
 
 // Mod page: show only one kind of change.

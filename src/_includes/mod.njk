@@ -79,11 +79,13 @@ layout: base.njk
 {% set pics = {cover: cover, coverAlt: coverAlt, gallery: gallery} | pictures(devlog) %}
 <section class="wrap sec" id="gallery">
   <div class="head"><h2>Gallery</h2><p>{{ pics.length }} pictures, the newest first.</p></div>
-  <div class="grid">{% for g in pics %}<button><img src="/img/{{ g.file }}" alt="{{ g.alt }}" loading="lazy"></button>{% endfor %}</div>
-  <dialog class="big" aria-label="Picture">
-    <img alt="">
-    <p class="cap"><span></span><span class="arrows"><button data-turn="-1" aria-label="Previous picture">&larr;</button><button data-turn="1" aria-label="Next picture">&rarr;</button><button data-close aria-label="Close">&times;</button></span></p>
-  </dialog>
+  <div class="album">
+    <div class="frame">
+      <div class="grid">{% for g in pics %}<button><img src="/img/{{ g.file }}" alt="{{ g.alt }}" loading="lazy"></button>{% endfor %}</div>
+      <div class="slides" tabindex="0" role="group" aria-label="Large pictures" inert>{% for g in pics %}<figure><img src="/img/{{ g.file }}" alt="{{ g.alt }}" loading="lazy"></figure>{% endfor %}</div>
+    </div>
+    <div class="cap"><p aria-live="polite">Choose a picture to see it large.</p><div class="arrows" hidden><button data-turn="-1" aria-label="Previous picture">&larr;</button><button data-turn="1" aria-label="Next picture">&rarr;</button><button class="all">All pictures</button></div></div>
+  </div>
 </section>
 {% endif %}
 

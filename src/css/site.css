@@ -142,15 +142,22 @@ dd{margin:0;font-weight:500;text-align:right}
 .devlog .prose{padding-bottom:34px}
 .devlog .prose h2{font-size:20px}
 .devlog .prose img{width:100%;margin-bottom:18px;border-radius:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,300px),1fr));gap:12px}
-.grid button{padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card)}
+.album{padding:12px;border-radius:24px;background:var(--card)}
+.frame{position:relative;height:min(70svh,54vw,720px);border-radius:14px;overflow:hidden;background:#121315}
+.grid,.slides{position:absolute;inset:0;overscroll-behavior:contain}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;overflow-y:auto;background:var(--card);scrollbar-width:thin;scrollbar-color:#5a5f66 transparent}
+.grid button{padding:0;border:0;border-radius:12px;overflow:hidden;background:none}
+.grid button:focus-visible{outline-offset:-3px}
 .grid img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s var(--ease)}
-.grid button:hover img{transform:scale(1.04)}
-.big{width:min(1500px,96vw,150vh);max-width:none;max-height:96vh;padding:0;border:0;background:none;color:var(--ink)}
-.big::backdrop{background:#0c0d0eeb}
-.big[open]{animation:up .35s var(--ease)}
-.big img{width:100%;max-height:82vh;object-fit:contain}
-.big .cap{color:#d2d5d9}
+.grid button:hover img{transform:scale(1.05)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;visibility:hidden}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slides img{width:100%;height:100%;object-fit:contain}
+.one .slides{visibility:visible}
+.one .grid{visibility:hidden}
+.album .cap{min-height:62px;padding:12px 6px 4px}
+.album .arrows .all{width:auto;padding:0 20px;border-radius:99px;font-size:16px;font-weight:500}
 
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .board>div{padding:28px;background:var(--card);border-radius:20px}
@@ -244,6 +251,12 @@ footer a{display:inline-block;margin-right:22px;padding-block:4px}
   .posts a{display:block}
   .posts .pic{margin-bottom:14px}
   .thumbs button{flex-basis:92px}
+  .album{padding:8px;border-radius:18px}
+  .frame{height:min(64svh,112vw)}
+  .one .frame{height:52vw}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .album .cap{flex-direction:column;align-items:stretch;gap:10px}
+  .album .arrows .all{margin-left:auto}
   .ideas li>a{grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px}
   .ideas li>a>.soft{grid-column:2}
   .rel{padding-left:22px}
