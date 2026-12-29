@@ -7,6 +7,12 @@ cover: graffiti-cover.webp
 coverAlt: Jason in front of a wall with the graffiti "Bro needs a spray"
 stage: 2
 gallery:
+  - { file: graffiti-crew-paint.webp, alt: A member of Static halfway through a piece }
+  - { file: graffiti-crew-cuervo.webp, alt: Los Cuervos in front of their piece }
+  - { file: graffiti-crew-palmas.webp, alt: Las Palmas in front of their piece }
+  - { file: graffiti-crew-static.webp, alt: Static in front of their piece }
+  - { file: graffiti-crew-nosee.webp, alt: Your own crew in front of its piece }
+  - { file: graffiti-gang-zones.webp, alt: "The map with the gang zones on, your crew in pink" }
   - { file: graffiti-car.webp, alt: A design across the side of a white SUV }
   - { file: graffiti-trace-start.webp, alt: "The start: a faint outline and the line to follow" }
   - { file: graffiti-trace.webp, alt: Follow the line with the can and the design appears }
@@ -21,14 +27,38 @@ works:
   - Paint stays after you quit and start the game again
   - Your own pictures as designs, and new colors for them
   - The spray can as a real item in the weapon wheel
+  - "Three rival crews and your own, with their own zones on the map"
+  - "A backpack for your cans, and twelve paint colors from pawn shops and stores"
 testing:
   - Dropping the can and picking it up again
   - Saving the game with the can on you
   - Controllers
+  - Crew members who get back in their car and drive off
 next:
   - A model of its own for the can on the ground
   - The spray can on ViceHook
 log:
+  - v: 0.1.23
+    date: 2026-12-29
+    items:
+      - [new, "A crew paints its piece bit by bit. Chase the painter away and it stays unfinished, then fades."]
+      - [new, "Crews have their own look: their colors, tattoos, caps, bandanas, masks and a backpack."]
+      - [new, "Every crew has four pieces of its own: a big piece, a throw-up, a tag and a character."]
+      - [fixed, The G key works in Photo Studio again.]
+  - v: 0.1.21
+    date: 2026-12-29
+    items:
+      - [new, "A backpack for your cans. You see it on your back, and you take the cans out of it."]
+      - [new, Twelve paint colors. A design uses the ones it needs and you paint it color by color.]
+      - [new, "Pawn shops sell paint, the backpack and a headlamp. Stores sell paint."]
+      - [changed, "Crews choose a clear wall, away from windows and awnings."]
+      - [new, "Crew members get back in their car and drive off when they are done.", untried]
+  - v: 0.1.20
+    date: 2026-12-28
+    items:
+      - [new, "Three rival crews: Los Cuervos, Las Palmas and Static. The map shows who holds each neighborhood."]
+      - [new, Paint over all four walls of a neighborhood and it is yours.]
+      - [new, "Rivals come back for your walls, mostly at night. Your own crew paints and helps too."]
   - v: 0.1.14
     date: 2026-12-28
     items:
@@ -81,4 +111,5 @@ Take the can, choose a design or draw by hand, and spray. The paint sinks into t
 - **Ready designs.** Place one, set its size and angle, then follow the line to paint it.
 - **Free drawing.** Pick a color, a width and an opacity. Undo works too.
 - **Your own pictures.** Put a PNG in a folder and spray it. White backgrounds can be removed.
+- **Crews.** Three rival crews hold the city. Paint over their walls to take a neighborhood, then keep it.
 - **Any size.** From a small tag to a piece that you still see from the other side of the city.
