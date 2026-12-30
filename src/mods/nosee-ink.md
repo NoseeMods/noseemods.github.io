@@ -1,7 +1,7 @@
 ---
 title: Nosee Ink
 order: 1
-version: 0.3.9
+version: 0.3.10.2
 repo: nosee-ink
 summary: Two tattoo studios and 2,393 tattoos. Anywhere on Jason and Lucia, in any size and any color.
 cover: ink-cover.webp
@@ -18,6 +18,22 @@ gallery:
   - { file: ink-phone-app.webp, alt: The Nosee Ink app on the phone }
 key: ink
 log:
+  - v: 0.3.10.2
+    date: 2026-12-30
+    items:
+      - [fixed, "Mouse fix for a Windows display scale above 100%."]
+  - v: 0.3.10.1
+    date: 2026-12-29
+    items:
+      - [fixed, "ViceHook: the tattoo menu appears when VISE is in the launcher's folder as well."]
+      - [fixed, No more short stutters when other mods change the player's body.]
+  - v: 0.3.10
+    date: 2026-12-28
+    items:
+      - [new, Tattoo your partner yourself.]
+      - [new, "Tattoo machine, inks and studio prices."]
+      - [fixed, The mod starts with Tequila.]
+      - [fixed, Launcher folders with letters outside of English work.]
   - v: 0.3.9
     date: 2026-12-26
     items:
