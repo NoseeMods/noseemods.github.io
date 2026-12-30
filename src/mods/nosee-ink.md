@@ -1,7 +1,7 @@
 ---
 title: Nosee Ink
 order: 1
-version: 0.3.10.2
+version: 0.3.10.3
 repo: nosee-ink
 summary: Two tattoo studios and 2,393 tattoos. Anywhere on Jason and Lucia, in any size and any color.
 cover: ink-cover.webp
@@ -18,6 +18,11 @@ gallery:
   - { file: ink-phone-app.webp, alt: The Nosee Ink app on the phone }
 key: ink
 log:
+  - v: 0.3.10.3
+    date: 2026-12-30
+    items:
+      - [fixed, "Tattoos that stay the same or flicker on some launchers. Not tested with Victory Bogdy and Darner Native yet."]
+      - [fixed, "The mod says why the studios do not open when the launcher is on drive G:."]
   - v: 0.3.10.2
     date: 2026-12-30
     items:
