@@ -1,7 +1,7 @@
 ---
 title: Flash to Pass
 order: 2
-version: "6.9"
+version: "6.10"
 repo: nosee-flash-to-pass
 summary: Flash your headlights and traffic reacts. Cars make way, police answer, sports cars take off.
 cover: flash-cover.webp
@@ -15,6 +15,12 @@ gallery:
 key: flash
 focus: 74%
 log:
+  - v: "6.10"
+    date: 2026-12-30
+    items:
+      - [fixed, "On ViceHook, the checks for the road and the camera work now.", untried]
+      - [fixed, "With ViceHook and VISE in one folder, the mod sees that your phone is out.", untried]
+      - [changed, "Installed in two places, only one copy of the mod runs."]
   - v: "6.9"
     date: 2026-12-25
     items:
