@@ -33,6 +33,10 @@ next:
   - A model of its own for the can on the ground
   - The spray can on ViceHook
 log:
+  - v: 0.27.1
+    date: 2026-12-31
+    items:
+      - [fixed, "New players start with seven cans of paint, enough for the three designs that come with the mod. Before, they could paint none of them."]
   - v: 0.27.0
     date: 2026-12-31
     items:
