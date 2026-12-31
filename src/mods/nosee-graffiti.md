@@ -22,16 +22,34 @@ works:
   - Your own pictures as designs, and new colors for them
   - The spray can as a real item in the weapon wheel
   - "Three rival crews and your own, with their own zones on the map"
-  - "A backpack for your cans, and twelve paint colors from pawn shops and stores"
+  - "A bag for your cans, and twelve paint colors from shops or the phone app"
+  - "Crew members who come along, help you and paint for you"
+  - Saving and loading with the can on you
 testing:
-  - Dropping the can and picking it up again
-  - Saving the game with the can on you
   - Controllers
-  - Crew members who get back in their car and drive off
+  - "Launchers other than LarpMoreBetter"
+  - The crew events
 next:
   - A model of its own for the can on the ground
   - The spray can on ViceHook
 log:
+  - v: 0.27.0
+    date: 2026-12-31
+    items:
+      - [new, "A phone app for your crew: order cans, find the other crews' walls, call somebody to you."]
+      - [new, "7 backpacks and 6 sports bags. You really wear them, and so do most crew members."]
+      - [new, "Up to three of your crew come along. They climb, ride with you, help in a fight and paint for you."]
+      - [new, "15 small crew events in the street. The menu can start one near you."]
+      - [new, "Crews fight each other, and yours may call you for help."]
+      - [changed, "Graffiti is a small crime: one star and a fine. You can run from it."]
+      - [changed, "Walls, neighborhoods and your cans belong to the saved game."]
+      - [changed, "Crew members paint with better movements. Police take them away in a real VCPD car."]
+  - v: 0.23.4
+    date: 2026-12-30
+    items:
+      - [fixed, "The mouse with a Windows display scale above 100%."]
+      - [fixed, "A crash when you loaded a save with the spray can on you."]
+      - [new, "The first public beta, for VISE."]
   - v: 0.1.23
     date: 2026-12-29
     items:
@@ -106,4 +124,7 @@ Take the can, choose a design or draw by hand, and spray. The paint sinks into t
 - **Free drawing.** Pick a color, a width and an opacity. Undo works too.
 - **Your own pictures.** Put a PNG in a folder and spray it. White backgrounds can be removed.
 - **Crews.** Three rival crews hold the city. Paint over their walls to take a neighborhood, then keep it.
+- **Your crew.** Order paint on the phone, call up to three people to you and paint together.
 - **Any size.** From a small tag to a piece that you still see from the other side of the city.
+
+The beta is out, for VISE only: [download it on GitHub](https://github.com/NoseeMods/nosee-graffiti/releases). Make a copy of your saved games first.
