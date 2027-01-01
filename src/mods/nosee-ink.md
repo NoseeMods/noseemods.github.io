@@ -1,7 +1,7 @@
 ---
 title: Nosee Ink
 order: 1
-version: 0.3.10.3
+version: 0.3.10.4
 repo: nosee-ink
 summary: Two tattoo studios and 2,393 tattoos. Anywhere on Jason and Lucia, in any size and any color.
 cover: ink-cover.webp
@@ -18,6 +18,10 @@ gallery:
   - { file: ink-phone-app.webp, alt: The Nosee Ink app on the phone }
 key: ink
 log:
+  - v: 0.3.10.4
+    date: 2027-01-01
+    items:
+      - [fixed, "No more giant white block when VISE cannot load the studios. The mod says what to do, and you can get tattooed at the door. Not tested with Vodka Continued yet."]
   - v: 0.3.10.3
     date: 2026-12-30
     items:
